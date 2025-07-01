@@ -3,7 +3,6 @@ from django.contrib import auth
 from django.contrib import messages
 from django.contrib.messages import get_messages
 from django.urls import reverse
-from pytest_django.asserts import assertTemplateUsed
 
 from cookbook.models import ConnectorConfig
 
@@ -24,6 +23,7 @@ def home_assistant_config_obj(a1_s1, space_1):
     )
 
 
+@pytest.mark.django_db(transaction=True)
 def test_edit_connector_config_homeassistant(home_assistant_config_obj: ConnectorConfig, a1_s1, a1_s2):
     new_token = '1234_token'
 
@@ -60,6 +60,7 @@ def test_edit_connector_config_homeassistant(home_assistant_config_obj: Connecto
     assert r.status_code == 404
 
 
+@pytest.mark.django_db(transaction=True)
 @pytest.mark.parametrize(
     "arg", [
         ['a_u', 302],
